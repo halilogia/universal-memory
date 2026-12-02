@@ -1,0 +1,10 @@
+pub mod index;
+pub mod mcp;
+pub mod models;
+pub mod overview;
+pub mod parser;
+pub mod reader;
+pub mod scanner;
+pub mod search;
+pub mod text;
+pub mod vault;

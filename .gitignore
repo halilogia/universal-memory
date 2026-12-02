@@ -1,34 +1,5 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.bak*
-
-# Virtual environments
-venv/
-.venv/
-env/
-
-# Universal Memory cache and database
-.index/
-*.sqlite
-*.sqlite-wal
-*.sqlite-shm
-*.db
-*.jsonl
+/target/
+/target_bench/
+**/*.rs.bk
+.umem_index.sqlite*
 *.log
-logs/
-
-# Memory archives & transcripts
-vault/
-conversations/
-transcripts/
-memories/
-
-# GravityGuard runtime & logs
-.gravityguard/
-
-# Environment & IDE
-.env
-.idea/
-.vscode/
