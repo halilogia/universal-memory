@@ -45,7 +45,7 @@ fn tool_definitions() -> Value {
                     "properties": {
                         "query": {
                             "type": "string",
-                            "description": "Search keywords, \"quoted exact phrases\", and | OR groups"
+                            "description": "Search keywords, \"quoted exact phrases\", and | OR groups. Include Turkish & English synonyms with | (e.g. \"(auth | kimlik | login) (timeout | zaman asimi)\")"
                         },
                         "project": {
                             "type": "string",

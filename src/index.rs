@@ -65,6 +65,7 @@ fn init_schema(conn: &Connection) -> Result<(), String> {
     conn.execute_batch(
         "PRAGMA journal_mode = WAL;
          PRAGMA synchronous = NORMAL;
+         PRAGMA busy_timeout = 3000;
          CREATE TABLE IF NOT EXISTS files (
              rel_path TEXT PRIMARY KEY,
              mtime_ms INTEGER NOT NULL,
