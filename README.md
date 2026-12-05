@@ -2,6 +2,7 @@
 
 > **Fast, local Rust MCP server for searching and reading archived AI chat sessions in a SecondBrain Obsidian vault.**
 
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-Edition%202021-orange?style=flat-square&logo=rust)](Cargo.toml)
 [![MCP](https://img.shields.io/badge/Protocol-MCP%20(stdio)-blue?style=flat-square)](src/mcp.rs)
 [![SQLite](https://img.shields.io/badge/Search-SQLite%20Bundled-003B57?style=flat-square&logo=sqlite)](Cargo.toml)
@@ -90,4 +91,4 @@ Example MCP client configuration (`mcpServers`):
 
 ## License
 
-No `LICENSE` file is currently included in this repository. All rights reserved by the author unless otherwise specified.
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE) for details.
