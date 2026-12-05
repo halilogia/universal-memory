@@ -1,6 +1,6 @@
 # Universal Memory
 
-> **Fast, local Rust MCP server for searching and reading archived AI chat sessions in a SecondBrain Obsidian vault.**
+> **Fast, local Rust MCP server for searching and reading archived AI chat sessions in any Markdown or Obsidian vault.**
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-Edition%202021-orange?style=flat-square&logo=rust)](Cargo.toml)
@@ -11,7 +11,9 @@
 
 ## Overview
 
-**Universal Memory** is a lightweight, zero-runtime-dependency Model Context Protocol (MCP) server written in Rust (`stdio` JSON-RPC). It indexes and queries archived AI coding sessions (Claude Code, Antigravity, Codex, etc.) stored as Markdown files inside a SecondBrain Obsidian vault, allowing AI assistants to recall past decisions, bug fixes, and conversations with minimal token overhead.
+**Universal Memory** is a lightweight, zero-runtime-dependency Model Context Protocol (MCP) server written in Rust (`stdio` JSON-RPC). It indexes and queries archived AI coding sessions (Claude Code, Antigravity, Codex, etc.) stored as Markdown files inside **any Obsidian vault or plain Markdown folder**, allowing AI assistants to recall past decisions, bug fixes, and conversations with minimal token overhead.
+
+> **No external SecondBrain setup required:** Point `UNIVERSAL_MEMORY_VAULT` to any folder containing Markdown session files (or test immediately with the included [`examples/vault`](examples/vault) directory).
 
 ## MCP Tools
 
@@ -52,7 +54,12 @@ cargo test
 
 ### Configuration
 
-Set the `UNIVERSAL_MEMORY_VAULT` environment variable to point to your SecondBrain Obsidian vault directory (defaults to `~/Desktop/GitHub/SecondBrain/obsidian` if unset).
+Set the `UNIVERSAL_MEMORY_VAULT` environment variable to point to **any** Markdown/Obsidian vault directory (if unset, it falls back to `~/Desktop/GitHub/SecondBrain/obsidian`):
+
+```bash
+# Try it immediately with the included sample vault:
+UNIVERSAL_MEMORY_VAULT=./examples/vault ./target/release/universal-memory
+```
 
 Example MCP client configuration (`mcpServers`):
 
@@ -61,7 +68,7 @@ Example MCP client configuration (`mcpServers`):
   "universal-memory": {
     "command": "/path/to/universal-memory",
     "env": {
-      "UNIVERSAL_MEMORY_VAULT": "/path/to/your/SecondBrain/obsidian"
+      "UNIVERSAL_MEMORY_VAULT": "/path/to/your/markdown-vault"
     }
   }
 }
@@ -72,6 +79,8 @@ Example MCP client configuration (`mcpServers`):
 ```text
 .
 ├── Cargo.toml
+├── examples/
+│   └── vault/          # Sample Markdown vault for quick local testing
 ├── src/
 │   ├── main.rs         # Stdio MCP server entrypoint
 │   ├── lib.rs          # Library module exports
@@ -91,4 +100,4 @@ Example MCP client configuration (`mcpServers`):
 
 ## License
 
-This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE) for details.
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE) file for details.
